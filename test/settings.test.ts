@@ -68,6 +68,9 @@ describe("Settings", () => {
             homeassistant: {
                 enabled: false,
             },
+            homeassistant_direct: {
+                enabled: false,
+            },
             frontend: {
                 enabled: true,
             },
@@ -690,6 +693,15 @@ describe("Settings", () => {
         };
         write(configurationFile, contentConfiguration);
         expect(settings.get().mqtt).toStrictEqual(expected);
+    });
+
+    it("Should allow omitting MQTT server for Home Assistant Direct", () => {
+        write(configurationFile, {
+            mqtt: {base_topic: "zigbee2mqtt"},
+            homeassistant_direct: {enabled: true},
+        });
+
+        expect(settings.validate()).toStrictEqual([]);
     });
 
     it("Should add groups with specific ID", () => {

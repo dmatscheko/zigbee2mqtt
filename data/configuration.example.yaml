@@ -5,6 +5,10 @@ version: 5
 homeassistant:
     enabled: false
 
+# Home Assistant Direct API (native integration, no MQTT broker required)
+homeassistant_direct:
+    enabled: false
+
 # Enable the frontend, runs on port 8080 by default
 frontend:
     enabled: true
@@ -14,7 +18,7 @@ frontend:
 mqtt:
     # MQTT base topic for zigbee2mqtt MQTT messages
     base_topic: zigbee2mqtt
-    # MQTT server URL
+    # MQTT server URL, omit when only using Home Assistant Direct
     server: "mqtt://localhost"
     # MQTT server authentication, uncomment if required:
     # user: my_user

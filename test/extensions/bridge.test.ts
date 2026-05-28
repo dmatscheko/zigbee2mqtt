@@ -277,6 +277,12 @@ describe("Extension: Bridge", () => {
                         legacy_action_sensor: false,
                         experimental_event_entities: false,
                     },
+                    homeassistant_direct: {
+                        enabled: false,
+                        host: undefined,
+                        path: "/api/homeassistant/direct",
+                        port: 8099,
+                    },
                     availability: {
                         enabled: false,
                         active: {

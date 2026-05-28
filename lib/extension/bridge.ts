@@ -250,6 +250,10 @@ export default class Bridge extends Extension {
             await this.enableDisableExtension(settings.get().homeassistant.enabled, "HomeAssistant");
         }
 
+        if (newSettings.homeassistant_direct) {
+            await this.enableDisableExtension(settings.get().homeassistant_direct.enabled, "HomeAssistantDirect");
+        }
+
         if (newSettings.advanced?.log_level != null) {
             logger.setLevel(settings.get().advanced.log_level);
         }

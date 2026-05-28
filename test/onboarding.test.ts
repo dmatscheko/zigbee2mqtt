@@ -99,6 +99,9 @@ const SETTINGS_MINIMAL_DEFAULTS = {
     homeassistant: {
         enabled: settings.defaults.homeassistant!.enabled,
     },
+    homeassistant_direct: {
+        enabled: settings.defaults.homeassistant_direct!.enabled,
+    },
     onboarding: true,
 };
 
@@ -126,6 +129,9 @@ const SAMPLE_SETTINGS_INIT = {
         port: 8080,
     },
     homeassistant: {
+        enabled: false,
+    },
+    homeassistant_direct: {
         enabled: false,
     },
 };
@@ -156,6 +162,9 @@ const SAMPLE_SETTINGS_SAVE = {
     },
     homeassistant: {
         enabled: true,
+    },
+    homeassistant_direct: {
+        enabled: false,
     },
     onboarding: true,
 };

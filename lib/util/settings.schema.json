@@ -44,6 +44,49 @@
             },
             "required": []
         },
+        "homeassistant_direct": {
+            "title": "Home Assistant Direct integration",
+            "description": "Home Assistant Direct JSON-RPC/WebSocket API",
+            "type": "object",
+            "properties": {
+                "enabled": {
+                    "type": "boolean",
+                    "title": "Enabled",
+                    "description": "Enable the Home Assistant Direct API",
+                    "default": false,
+                    "requiresRestart": true
+                },
+                "host": {
+                    "type": "string",
+                    "title": "Host",
+                    "description": "Network interface to bind the Home Assistant Direct API to",
+                    "requiresRestart": true,
+                    "examples": ["127.0.0.1", "0.0.0.0"]
+                },
+                "port": {
+                    "type": "number",
+                    "title": "Port",
+                    "description": "Port for the Home Assistant Direct API",
+                    "default": 8099,
+                    "requiresRestart": true
+                },
+                "path": {
+                    "type": "string",
+                    "pattern": "^\\/.*",
+                    "title": "Path",
+                    "description": "WebSocket path for the Home Assistant Direct API",
+                    "default": "/api/homeassistant/direct",
+                    "requiresRestart": true
+                },
+                "auth_token": {
+                    "type": "string",
+                    "title": "Authentication token",
+                    "description": "Optional bearer/query token required to connect to the Home Assistant Direct API",
+                    "requiresRestart": true
+                }
+            },
+            "required": []
+        },
         "availability": {
             "type": "object",
             "title": "Availability",
@@ -219,7 +262,7 @@
                     "maximum": 268435456
                 }
             },
-            "required": ["server"]
+            "required": []
         },
         "serial": {
             "type": "object",

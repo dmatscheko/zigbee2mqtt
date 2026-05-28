@@ -25,7 +25,6 @@ import {Controller as ZHController} from "zigbee-herdsman";
 import {Controller} from "../lib/controller";
 import type Device from "../lib/model/device";
 import * as settings from "../lib/util/settings";
-import Frontend from "../lib/extension/frontend";
 
 const LOG_MQTT_NS = "z2m:mqtt";
 
@@ -1425,10 +1424,11 @@ describe("Controller", () => {
     });
 
     it("throws error when adding extension twice", async () => {
-        settings.set(["frontend", "enabled"], true);
-        await controller.start();
+        const extension = controller.getExtension("ExternalConverters");
+
+        expect(extension).toBeDefined();
         await expect(async () => {
-            await controller.addExtension(new Frontend(...controller.extensionArgs));
-        }).rejects.toThrow("Extension with name Frontend already present");
+            await controller.addExtension(extension!);
+        }).rejects.toThrow("Extension with name ExternalConverters already present");
     });
 });

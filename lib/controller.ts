@@ -102,6 +102,12 @@ export class Controller {
             this.extensions.add(new HomeAssistant(...this.extensionArgs));
         }
 
+        if (settings.get().homeassistant_direct.enabled) {
+            const {HomeAssistantDirect} = await import("./extension/homeassistantDirect.js");
+
+            this.extensions.add(new HomeAssistantDirect(...this.extensionArgs));
+        }
+
         this.state.start();
 
         if (abortSignal.aborted) {
@@ -245,6 +251,17 @@ export class Controller {
 
                     break;
                 }
+                case "HomeAssistantDirect": {
+                    if (!settings.get().homeassistant_direct.enabled) {
+                        throw new Error("Tried to enable HomeAssistantDirect extension disabled in settings");
+                    }
+
+                    const {HomeAssistantDirect} = await import("./extension/homeassistantDirect.js");
+
+                    extension = new HomeAssistantDirect(...this.extensionArgs);
+
+                    break;
+                }
                 default: {
                     throw new Error(
                         `Extension ${name} does not exist (should be added with 'addExtension') or is built-in that cannot be enabled at runtime`,
@@ -271,6 +288,13 @@ export class Controller {
                 case "HomeAssistant": {
                     if (settings.get().homeassistant.enabled) {
                         throw new Error("Tried to disable HomeAssistant extension enabled in settings");
+                    }
+
+                    break;
+                }
+                case "HomeAssistantDirect": {
+                    if (settings.get().homeassistant_direct.enabled) {
+                        throw new Error("Tried to disable HomeAssistantDirect extension enabled in settings");
                     }
 
                     break;

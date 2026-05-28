@@ -33,6 +33,12 @@ export const defaults = {
         legacy_action_sensor: false,
         experimental_event_entities: false,
     },
+    homeassistant_direct: {
+        enabled: false,
+        host: undefined,
+        port: 8099,
+        path: "/api/homeassistant/direct",
+    },
     availability: {
         enabled: false,
         active: {timeout: 10, max_jitter: 30000, backoff: true, pause_on_backoff_gt: 0},
@@ -177,6 +183,9 @@ export function writeMinimalDefaults(): void {
         homeassistant: {
             enabled: defaults.homeassistant.enabled,
         },
+        homeassistant_direct: {
+            enabled: defaults.homeassistant_direct.enabled,
+        },
     } as Partial<Settings>;
 
     applyEnvironmentVariables(minimal);
@@ -217,6 +226,7 @@ export function write(): void {
         ["mqtt", "password"],
         ["advanced", "network_key"],
         ["frontend", "auth_token"],
+        ["homeassistant_direct", "auth_token"],
     ]) {
         if (actual[ns]?.[key]) {
             const ref = parseValueRef(actual[ns][key]);
@@ -359,6 +369,10 @@ function read(): Partial<Settings> {
 
     if (s.frontend?.auth_token) {
         s.frontend.auth_token = interpretValue(s.frontend.auth_token);
+    }
+
+    if (s.homeassistant_direct?.auth_token) {
+        s.homeassistant_direct.auth_token = interpretValue(s.homeassistant_direct.auth_token);
     }
 
     // Read devices/groups configuration from separate file if specified.

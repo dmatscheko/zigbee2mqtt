@@ -109,6 +109,13 @@ export interface Zigbee2MQTTSettings {
         experimental_event_entities: boolean;
         legacy_action_sensor: boolean;
     };
+    homeassistant_direct: {
+        enabled: boolean;
+        host?: string;
+        port: number;
+        path: string;
+        auth_token?: string;
+    };
     availability: {
         enabled: boolean;
         active: {
@@ -126,7 +133,7 @@ export interface Zigbee2MQTTSettings {
         version?: 3 | 4 | 5;
         user?: string;
         password?: string;
-        server: string;
+        server?: string;
         ca?: string;
         keepalive?: number;
         key?: string;
